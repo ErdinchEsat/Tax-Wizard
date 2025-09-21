@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap - İşletme Portalı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'ai_app/css/login.css' %}">
+</head>
+<body>
+    <div class="login-container">
+        <form class="login-form" method="post">
+            {% csrf_token %}
+            <h2>İşletme Girişi</h2>
+            <p class="description">İşletme bilgilerinizi girerek sisteme giriş yapın</p>
+            
+            {% if messages %}
+                <div class="messages">
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <div class="form-group">
+                <label for="business-type">İşletme Türü</label>
+                <select id="business-type" name="business_type" required>
+                    <option value="" disabled selected>Lütfen bir tür seçin...</option>
+                    <option value="restoran">Restoran</option>
+                    <option value="kafe">Kafe</option>
+                    <option value="magaza">Mağaza</option>
+                    <option value="ofis">Ofis</option>
+                    <option value="diger">Diğer</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="company-name">Şirket Adı</label>
+                <input type="text" id="company-name" name="company_name" placeholder="Örn: ABC Teknoloji" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Giriş Yap</button>
+        </form>
+    </div>
+</body>
+</html>
